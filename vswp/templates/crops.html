@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Crop/Soil Analysis{% endblock %}
+
+{% block content %}
+<div class="analysis-section">
+    <h2><i class="icon">🌱</i> Crop/Soil Water Footprint</h2>
+    <p class="subtitle">Analyze water requirements by crop and soil type</p>
+    
+    <form method="POST" class="analysis-form">
+        <div class="form-group">
+            <label for="crop">Select Crop:</label>
+            <select name="crop" id="crop" required>
+                <option value="">-- Select Crop --</option>
+                {% for crop in crops %}
+                    <option value="{{ crop }}" {% if crop == selected_crop %}selected{% endif %}>{{ crop }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">Analyze</button>
+    </form>
+
+    {% if results %}
+    <div class="results">
+        <h3>Results for {{ selected_crop }}</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        {% for key in results[0].keys() %}
+                            <th>{{ key }}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                        <tr>
+                            {% for value in row.values() %}
+                                <td>{{ value }}</td>
+                            {% endfor %}
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

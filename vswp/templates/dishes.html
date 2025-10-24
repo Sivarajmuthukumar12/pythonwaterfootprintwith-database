@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Dish Analysis{% endblock %}
+
+{% block content %}
+<div class="analysis-section">
+    <h2><i class="icon">🍲</i> Dish Water Footprint</h2>
+    <p class="subtitle">Analyze water requirements of regional dishes</p>
+    
+    <form method="POST" class="analysis-form">
+        <div class="form-group">
+            <label for="dish">Select Dish:</label>
+            <select name="dish" id="dish" required>
+                <option value="">-- Select Dish --</option>
+                {% for dish in dishes %}
+                    <option value="{{ dish }}" {% if dish == selected_dish %}selected{% endif %}>{{ dish }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn">Analyze</button>
+    </form>
+
+    {% if results %}
+    <div class="results">
+        <h3>Results for {{ selected_dish }}</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>State</th>
+                        <th>Dish</th>
+                        <th>Water Footprint</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in results %}
+                        <tr>
+                            <td>{{ row['States'] }}</td>
+                            <td>{{ row['dishes'] }}</td>
+                            <td>{{ row['water footprint'] }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

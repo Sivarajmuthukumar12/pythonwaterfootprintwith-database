@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="landing">
+    <h2>Welcome to Water Footprint Calculator</h2>
+    <p class="subtitle">Analyze water usage across different dimensions</p>
+    
+    <div class="options">
+        <div class="option-card">
+            <h3><i class="icon">🌱</i> Crop/Soil Analysis</h3>
+            <p>Examine water footprint by crop type and soil characteristics</p>
+            <a href="{{ url_for('crops') }}" class="btn">Explore</a>
+        </div>
+        
+        <div class="option-card">
+            <h3><i class="icon">🍲</i> Dish Analysis</h3>
+            <p>Discover water footprint of regional dishes across India</p>
+            <a href="{{ url_for('dishes') }}" class="btn">Explore</a>
+        </div>
+
+        <div class="option-card">
+            <h3><i class="icon">🌍</i> Virtual Water Export</h3>
+            <p>Analyze water exported through agricultural trade</p>
+            <a href="{{ url_for('virtual_water') }}" class="btn">Explore</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

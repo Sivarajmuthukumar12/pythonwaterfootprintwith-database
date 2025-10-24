@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Water Footprint Calculator{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Water Footprint Calculator</h1>
+            <nav>
+                <a href="{{ url_for('home') }}" {% if request.path == url_for('home') %}class="active"{% endif %}>Home</a>
+                <a href="{{ url_for('crops') }}" {% if request.path == url_for('crops') %}class="active"{% endif %}>Crop/Soil</a>
+                <a href="{{ url_for('dishes') }}" {% if request.path == url_for('dishes') %}class="active"{% endif %}>Dishes</a>
+                <a href="{{ url_for('virtual_water') }}" {% if request.path == url_for('virtual_water') %}class="active"{% endif %}>Virtual Water</a>
+            </nav>
+        </header>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <footer>
+            <p>&copy; 2023 Water Footprint Calculator</p>
+        </footer>
+    </div>
+</body>
+</html>
